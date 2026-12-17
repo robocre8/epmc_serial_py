@@ -9,7 +9,7 @@ vel0=0.0; vel1=0.0
 
 # [4 rev/sec, 2 rev/sec, 1 rev/sec, 0.5 rev/sec]
 targetVel = [1.571, 3.142, 6.284, 12.568] 
-vel = targetVel[1]
+vel = targetVel[2]
 v = 0.0
 
 readTime = None
@@ -19,16 +19,12 @@ cmdTime = None
 cmdTimeInterval = 5.0
 
 # EPMC Connect
-serial_port = '/dev/ttyACM0'
-serial_baudrate = 115200
-serial_timeout = 0.018 #value < 0.02 (for 50Hz comm)
-controller.connect(serial_port, serial_baudrate, serial_timeout)
-
-success = controller.clearDataBuffer()
+serial_port = '/dev/ttyUSB0'
+controller.connect(serial_port) # default 50Hz comm - timeout -> 0.018ms
 controller.writeSpeed(0.0, 0.0)
 print('configuration complete')
 
-timeout_ms = 10000
+timeout_ms = 6000
 controller.setCmdTimeout(timeout_ms)
 success, val0 = controller.getCmdTimeout()
 if success: # only update if read was successfull
@@ -55,16 +51,13 @@ while True:
       v = 0.0
       controller.writeSpeed(v, v)
       sendHigh = True
-    
-    
+  
     cmdTime = time.time()
-
-
 
   if time.time() - readTime > readTimeInterval:
     try:
       # controller.writeSpeed(v, v)
-      success, val = controller.readMotorData()
+      success, val = controller.readData()
       if success: # only update if read was successfull
         pos0 = val[0]; pos1 = val[1]
         vel0 = val[2]; vel1 = val[3]

@@ -48,8 +48,6 @@ A simple way to get started is simply to try out and follow the example code
 - connect to EPMC module
   > controller = EPMCSerialClient()
   >
-  > controller .supportedNumOfMotors(SupportedNumOfMotors.TWO)
-  >
   > controller.connect("port_name or port_path")
 
 - clear speed, position, e.t.c data buffer on the EPMC module
@@ -68,7 +66,7 @@ A simple way to get started is simply to try out and follow the example code
   > controller.getCmdTimeout() # returns tuple -> (success, motor_command_timeout_ms): bool, float
 
 - read motors angular position and angular velocity
-  > controller.readMotorData() # returns bool, tuple(size=4foats) -> success, (pos0, pos1, vel0, vel1)
+  > controller.readData() # returns bool, tuple(size=4foats) -> success, (pos0, pos1, vel0, vel1)
 
 - read motors angular position
   > controller.readPos() # returns bool, tuple(size=2floats) -> success, (pos0, pos1)
